@@ -1,0 +1,410 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.55 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #5780f6;
+  outline-offset: 2px;
+}
+small,
+code,
+pre {
+  font-family: Consolas, monospace;
+}
+small {
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+.push {
+  flex: 1;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button {
+  transition:
+    background 0.16s,
+    color 0.15s;
+}
+body {
+  color: #242436;
+  background: #fbfaf8;
+}
+header,
+main,
+.toolbar,
+.brandline,
+.form,
+.title,
+#issues button,
+.trail,
+#action div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  height: 76px;
+  padding: 0 4%;
+  border-bottom: 1px solid #dedde5;
+  background: white;
+}
+.logo {
+  font: 800 24px Arial;
+  letter-spacing: -1px;
+}
+.logo span {
+  color: #6441e5;
+}
+.subtitle {
+  border-left: 1px solid #ddd;
+  padding-left: 15px;
+  margin-left: 9px;
+  color: #706f7e;
+}
+button {
+  font-weight: 600;
+  border: 1px solid #dddce4;
+  background: white;
+  border-radius: 9px;
+  padding: 9px 15px;
+}
+button:hover {
+  background: #eeebfa;
+}
+#export,
+#fix,
+#edit,
+#run {
+  background: #5234bf;
+  color: white;
+  border-color: #5234bf;
+}
+#export:hover,
+#fix:hover {
+  background: #392293;
+}
+main {
+  align-items: flex-start;
+  max-width: 1240px;
+  width: 94%;
+  margin: 30px auto;
+  gap: 28px;
+}
+section {
+  flex: 1;
+  min-width: 0;
+  background-color: #efedf6;
+  background-image: radial-gradient(#d1cde2 0.9px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid #dfdce9;
+  border-radius: 19px;
+  overflow: hidden;
+}
+.toolbar,
+.trail {
+  background: #f7f6fb;
+  padding: 14px 22px;
+  border-bottom: 1px solid #dedcea;
+}
+.toolbar button {
+  padding: 6px 13px;
+  font-size: 13px;
+}
+.toolbar [aria-pressed='true'] {
+  background: #e4dffc;
+  color: #4f35b3;
+  border-color: #c8bdf6;
+}
+#stage {
+  position: relative;
+  padding: 36px 24px;
+}
+#example {
+  padding: 24px 28px 28px;
+  border: 1px solid #e1deeb;
+  max-width: 451px;
+  margin: auto;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 14px 35px #3b287419;
+  overflow-wrap: anywhere;
+}
+.brandline,
+.title {
+  justify-content: space-between;
+}
+.brandline {
+  font-size: 18px;
+}
+.heart {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+#poster {
+  margin: 17px 0;
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+#example h2 {
+  font-size: 23px;
+}
+.hint {
+  color: #a0a0ae;
+  margin: 5px 0 23px;
+  font-size: 13px;
+}
+.form {
+  margin: 12px 0 18px;
+  gap: 9px;
+}
+#example input,
+#example textarea {
+  border: 1px solid #cbc9d2;
+  border-radius: 8px;
+  padding: 11px;
+  min-width: 0;
+  max-width: 100%;
+  background: white;
+  color: #1d1c29;
+}
+.form input {
+  flex: 1;
+}
+.book {
+  background: #252335;
+  color: white;
+  border: 1px solid #252335;
+  padding: 11px 15px;
+}
+.book:hover {
+  background: #40395b;
+}
+#example a {
+  color: #483488;
+  font-size: 13px;
+}
+.custom > * {
+  margin: 8px 0;
+  max-width: 100%;
+}
+.custom button {
+  min-width: 40px;
+  min-height: 42px;
+}
+#badges b,
+#outline {
+  position: absolute;
+  pointer-events: none;
+}
+#badges b {
+  width: 24px;
+  height: 24px;
+  border: 2px solid white;
+  border-radius: 50%;
+  text-align: center;
+  background: #5132c6;
+  color: white;
+  font: 700 12px/20px Arial;
+  box-shadow: 0 1px 4px #1f085f40;
+  z-index: 1;
+}
+#outline {
+  border: 2px solid #eb5228;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px #ef5f271e;
+}
+.trail {
+  border-top: 1px solid #dedcea;
+  border-bottom: none;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.trail span {
+  color: #665e7d;
+}
+aside {
+  width: 39%;
+  max-width: 448px;
+  background: white;
+  border: 1px solid #e3e0e7;
+  padding: 27px;
+  border-radius: 19px;
+}
+aside > small {
+  color: #6548cb;
+}
+.title {
+  margin: 6px 0;
+}
+.title strong {
+  font-size: 19px;
+  padding: 2px 12px;
+  background: #ffeade;
+  color: #9e3c1a;
+  border-radius: 30px;
+}
+h1 {
+  font-size: 26px;
+}
+#stats,
+.foot {
+  color: #6c6979;
+  font-size: 13px;
+}
+#issues {
+  margin: 20px 0 13px;
+  max-height: 387px;
+  overflow: auto;
+}
+#issues button {
+  width: 100%;
+  padding: 9px 12px;
+  border-color: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#issues button[aria-pressed='true'] {
+  border-color: #b9a9ff;
+  background: #f2efff;
+}
+#issues small {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 12px;
+  color: #706b82;
+}
+.index {
+  color: #6b55bd;
+  font: 13px Consolas;
+}
+#action {
+  background: #f6f5fa;
+  border-radius: 12px;
+  padding: 17px;
+}
+#action p {
+  margin-bottom: 15px;
+}
+#action small {
+  margin-left: auto;
+  letter-spacing: 0;
+}
+#action button {
+  padding: 8px 11px;
+}
+.foot {
+  margin-top: 17px;
+  font-size: 12px;
+}
+.clear {
+  padding: 20px;
+  color: #246a56;
+}
+dialog {
+  width: min(500px, 92vw);
+  border: 0;
+  border-radius: 14px;
+  padding: 28px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #17123169;
+}
+dialog p {
+  margin: 12px 0;
+}
+textarea {
+  width: 100%;
+  height: 210px;
+  padding: 12px;
+  font: 14px/1.6 Consolas;
+  border-radius: 6px;
+}
+@media (max-width: 875px) {
+  main {
+    display: block;
+    margin: 16px auto;
+  }
+  aside {
+    margin: 16px 0;
+    width: 100%;
+    max-width: none;
+    padding: 20px;
+  }
+  header {
+    height: 62px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  .subtitle {
+    display: none;
+  }
+  header button,
+  .toolbar button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .toolbar,
+  .trail {
+    padding: 12px;
+    gap: 5px;
+  }
+  .toolbar small {
+    letter-spacing: 0;
+  }
+  #stage {
+    padding: 21px 12px;
+  }
+  #example {
+    padding: 18px;
+  }
+  .form button {
+    padding: 11px 8px;
+  }
+  .form input {
+    width: 30%;
+  }
+  #action div {
+    flex-wrap: wrap;
+  }
+}

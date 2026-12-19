@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "FocusArc",
+  "version": "0.1.0",
+  "description": "在当前网页检查键盘顺序、标签和实色文字对比度。",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "检查此页 · FocusArc"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      }
+    }
+  }
+}

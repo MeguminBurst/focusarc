@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>FocusArc · 键盘路径实验室</title>
+    <!--css-->
+  </head>
+  <body>
+    <header>
+      <div class="logo"><span>◉</span> FocusArc</div>
+      <span class="subtitle">无障碍实验室</span>
+      <div class="push"></div>
+      <button id="paste">粘贴 HTML</button><button id="reset">重置示例</button
+      ><button id="export">↓　导出报告</button>
+    </header>
+    <main>
+      <section>
+        <div class="toolbar">
+          <small id="mode">01　/　活动报名</small>
+          <div class="push"></div>
+          <button aria-pressed="true" id="toggle">焦点序号</button
+          ><button id="start">试走 Tab ↗</button>
+        </div>
+        <div id="stage">
+          <div id="example"></div>
+          <div id="badges" aria-hidden="true"></div>
+          <div id="outline" hidden></div>
+        </div>
+        <div class="trail">
+          <b>键盘轨迹</b><span id="trail">点「试走 Tab」后按 Tab 键，按 Esc 退出</span>
+        </div>
+      </section>
+      <aside>
+        <small>ACCESSIBILITY CHECK</small>
+        <div class="title">
+          <h1>检查结果</h1>
+          <strong id="number" aria-live="polite"></strong>
+        </div>
+        <p id="stats"></p>
+        <div id="issues"></div>
+        <div id="action"></div>
+        <div class="foot">仅作初筛。序号为预计顺序，实际路径请用键盘验证。复杂背景会跳过颜色检查。</div>
+      </aside>
+    </main>
+    <dialog id="dialog">
+      <h2>检查 HTML 片段</h2>
+      <p>只保留常用结构和无障碍属性，移除样式、脚本和外链。图片替换为占位图。对比度反映实验室样式。</p>
+      <textarea id="source" aria-label="HTML 片段"></textarea>
+      <p id="error"></p>
+      <button id="cancel">取消</button><button id="run">检查片段</button>
+    </dialog>
+    <!--app-->
+  </body>
+</html>

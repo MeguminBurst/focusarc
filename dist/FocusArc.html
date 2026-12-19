@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"
+    />
+    <title>FocusArc · 键盘路径实验室</title>
+    <style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.55 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #5780f6;
+  outline-offset: 2px;
+}
+small,
+code,
+pre {
+  font-family: Consolas, monospace;
+}
+small {
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+.push {
+  flex: 1;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button {
+  transition:
+    background 0.16s,
+    color 0.15s;
+}
+body {
+  color: #242436;
+  background: #fbfaf8;
+}
+header,
+main,
+.toolbar,
+.brandline,
+.form,
+.title,
+#issues button,
+.trail,
+#action div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  height: 76px;
+  padding: 0 4%;
+  border-bottom: 1px solid #dedde5;
+  background: white;
+}
+.logo {
+  font: 800 24px Arial;
+  letter-spacing: -1px;
+}
+.logo span {
+  color: #6441e5;
+}
+.subtitle {
+  border-left: 1px solid #ddd;
+  padding-left: 15px;
+  margin-left: 9px;
+  color: #706f7e;
+}
+button {
+  font-weight: 600;
+  border: 1px solid #dddce4;
+  background: white;
+  border-radius: 9px;
+  padding: 9px 15px;
+}
+button:hover {
+  background: #eeebfa;
+}
+#export,
+#fix,
+#edit,
+#run {
+  background: #5234bf;
+  color: white;
+  border-color: #5234bf;
+}
+#export:hover,
+#fix:hover {
+  background: #392293;
+}
+main {
+  align-items: flex-start;
+  max-width: 1240px;
+  width: 94%;
+  margin: 30px auto;
+  gap: 28px;
+}
+section {
+  flex: 1;
+  min-width: 0;
+  background-color: #efedf6;
+  background-image: radial-gradient(#d1cde2 0.9px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid #dfdce9;
+  border-radius: 19px;
+  overflow: hidden;
+}
+.toolbar,
+.trail {
+  background: #f7f6fb;
+  padding: 14px 22px;
+  border-bottom: 1px solid #dedcea;
+}
+.toolbar button {
+  padding: 6px 13px;
+  font-size: 13px;
+}
+.toolbar [aria-pressed='true'] {
+  background: #e4dffc;
+  color: #4f35b3;
+  border-color: #c8bdf6;
+}
+#stage {
+  position: relative;
+  padding: 36px 24px;
+}
+#example {
+  padding: 24px 28px 28px;
+  border: 1px solid #e1deeb;
+  max-width: 451px;
+  margin: auto;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 14px 35px #3b287419;
+  overflow-wrap: anywhere;
+}
+.brandline,
+.title {
+  justify-content: space-between;
+}
+.brandline {
+  font-size: 18px;
+}
+.heart {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+#poster {
+  margin: 17px 0;
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+#example h2 {
+  font-size: 23px;
+}
+.hint {
+  color: #a0a0ae;
+  margin: 5px 0 23px;
+  font-size: 13px;
+}
+.form {
+  margin: 12px 0 18px;
+  gap: 9px;
+}
+#example input,
+#example textarea {
+  border: 1px solid #cbc9d2;
+  border-radius: 8px;
+  padding: 11px;
+  min-width: 0;
+  max-width: 100%;
+  background: white;
+  color: #1d1c29;
+}
+.form input {
+  flex: 1;
+}
+.book {
+  background: #252335;
+  color: white;
+  border: 1px solid #252335;
+  padding: 11px 15px;
+}
+.book:hover {
+  background: #40395b;
+}
+#example a {
+  color: #483488;
+  font-size: 13px;
+}
+.custom > * {
+  margin: 8px 0;
+  max-width: 100%;
+}
+.custom button {
+  min-width: 40px;
+  min-height: 42px;
+}
+#badges b,
+#outline {
+  position: absolute;
+  pointer-events: none;
+}
+#badges b {
+  width: 24px;
+  height: 24px;
+  border: 2px solid white;
+  border-radius: 50%;
+  text-align: center;
+  background: #5132c6;
+  color: white;
+  font: 700 12px/20px Arial;
+  box-shadow: 0 1px 4px #1f085f40;
+  z-index: 1;
+}
+#outline {
+  border: 2px solid #eb5228;
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px #ef5f271e;
+}
+.trail {
+  border-top: 1px solid #dedcea;
+  border-bottom: none;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.trail span {
+  color: #665e7d;
+}
+aside {
+  width: 39%;
+  max-width: 448px;
+  background: white;
+  border: 1px solid #e3e0e7;
+  padding: 27px;
+  border-radius: 19px;
+}
+aside > small {
+  color: #6548cb;
+}
+.title {
+  margin: 6px 0;
+}
+.title strong {
+  font-size: 19px;
+  padding: 2px 12px;
+  background: #ffeade;
+  color: #9e3c1a;
+  border-radius: 30px;
+}
+h1 {
+  font-size: 26px;
+}
+#stats,
+.foot {
+  color: #6c6979;
+  font-size: 13px;
+}
+#issues {
+  margin: 20px 0 13px;
+  max-height: 387px;
+  overflow: auto;
+}
+#issues button {
+  width: 100%;
+  padding: 9px 12px;
+  border-color: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#issues button[aria-pressed='true'] {
+  border-color: #b9a9ff;
+  background: #f2efff;
+}
+#issues small {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 12px;
+  color: #706b82;
+}
+.index {
+  color: #6b55bd;
+  font: 13px Consolas;
+}
+#action {
+  background: #f6f5fa;
+  border-radius: 12px;
+  padding: 17px;
+}
+#action p {
+  margin-bottom: 15px;
+}
+#action small {
+  margin-left: auto;
+  letter-spacing: 0;
+}
+#action button {
+  padding: 8px 11px;
+}
+.foot {
+  margin-top: 17px;
+  font-size: 12px;
+}
+.clear {
+  padding: 20px;
+  color: #246a56;
+}
+dialog {
+  width: min(500px, 92vw);
+  border: 0;
+  border-radius: 14px;
+  padding: 28px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #17123169;
+}
+dialog p {
+  margin: 12px 0;
+}
+textarea {
+  width: 100%;
+  height: 210px;
+  padding: 12px;
+  font: 14px/1.6 Consolas;
+  border-radius: 6px;
+}
+@media (max-width: 875px) {
+  main {
+    display: block;
+    margin: 16px auto;
+  }
+  aside {
+    margin: 16px 0;
+    width: 100%;
+    max-width: none;
+    padding: 20px;
+  }
+  header {
+    height: 62px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  .subtitle {
+    display: none;
+  }
+  header button,
+  .toolbar button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .toolbar,
+  .trail {
+    padding: 12px;
+    gap: 5px;
+  }
+  .toolbar small {
+    letter-spacing: 0;
+  }
+  #stage {
+    padding: 21px 12px;
+  }
+  #example {
+    padding: 18px;
+  }
+  .form button {
+    padding: 11px 8px;
+  }
+  .form input {
+    width: 30%;
+  }
+  #action div {
+    flex-wrap: wrap;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="logo"><span>◉</span> FocusArc</div>
+      <span class="subtitle">无障碍实验室</span>
+      <div class="push"></div>
+      <button id="paste">粘贴 HTML</button><button id="reset">重置示例</button
+      ><button id="export">↓　导出报告</button>
+    </header>
+    <main>
+      <section>
+        <div class="toolbar">
+          <small id="mode">01　/　活动报名</small>
+          <div class="push"></div>
+          <button aria-pressed="true" id="toggle">焦点序号</button
+          ><button id="start">试走 Tab ↗</button>
+        </div>
+        <div id="stage">
+          <div id="example"></div>
+          <div id="badges" aria-hidden="true"></div>
+          <div id="outline" hidden></div>
+        </div>
+        <div class="trail">
+          <b>键盘轨迹</b><span id="trail">点「试走 Tab」后按 Tab 键，按 Esc 退出</span>
+        </div>
+      </section>
+      <aside>
+        <small>ACCESSIBILITY CHECK</small>
+        <div class="title">
+          <h1>检查结果</h1>
+          <strong id="number" aria-live="polite"></strong>
+        </div>
+        <p id="stats"></p>
+        <div id="issues"></div>
+        <div id="action"></div>
+        <div class="foot">仅作初筛。序号为预计顺序，实际路径请用键盘验证。复杂背景会跳过颜色检查。</div>
+      </aside>
+    </main>
+    <dialog id="dialog">
+      <h2>检查 HTML 片段</h2>
+      <p>只保留常用结构和无障碍属性，移除样式、脚本和外链。图片替换为占位图。对比度反映实验室样式。</p>
+      <textarea id="source" aria-label="HTML 片段"></textarea>
+      <p id="error"></p>
+      <button id="cancel">取消</button><button id="run">检查片段</button>
+    </dialog>
+    <script>"use strict";(()=>{function _(e,n){let l=d=>d.reduce((s,o,a)=>{let t=o/255;return s+[.2126,.7152,.0722][a]*(t<=.04045?t/12.92:((t+.055)/1.055)**2.4)},0),r=l(e),c=l(n);return(Math.max(r,c)+.05)/(Math.min(r,c)+.05)}var q={name:"交互控件缺少名称",alt:"图像缺少替代文本属性",label:"表单缺少标签",target:"引用的元素不存在",duplicate:"页面 ID 重复",order:"优先级打乱焦点顺序",contrast:"文字对比度偏低"},G={name:"给出可见文字或 aria-label，说明操作目的。",alt:"描述图像传达的信息。纯装饰图可用空 alt。",label:"用 label 关联表单项，避免只靠占位文字。",target:"修正 ARIA 引用或移除失效的 ID。",duplicate:"确保 ID 唯一并更新依赖它的引用。",order:"移除正数 tabindex，按阅读顺序组织源代码。",contrast:"加深前景色或选择更浅的实色背景。"},j=e=>/^rgb\(/.test(e)?e.match(/\d+/g).map(Number):null;function K(e){let n=null;for(let l=e;l;l=l.parentElement){let r=getComputedStyle(l);if(r.opacity!=="1"||r.filter!=="none"||r.mixBlendMode!=="normal")return;if(!n){if(r.backgroundImage!=="none")return;if(r.backgroundColor!=="rgba(0, 0, 0, 0)"&&(n=j(r.backgroundColor),!n))return}}return n??[255,255,255]}function L(e){let n=[...e.querySelectorAll("*")].filter(t=>t instanceof HTMLElement),l=new Map,r=[],c=[],d=0,s=0;function o(t,u,x){r.push({node:t,key:u,detail:x,fix:G[u]})}for(let t of n)t.id&&(l.has(t.id)?o(t,"duplicate","#"+t.id):l.set(t.id,t));let a=(t,u)=>t.getAttribute(u)?.trim().split(/\s+/).filter(Boolean)??[];for(let t of n){if(t.closest("[inert],[hidden]")||!t.getClientRects().length||getComputedStyle(t).visibility!=="visible")continue;let u=t.localName;if(t.tabIndex>=0&&!t.matches(":disabled")&&c.push(t),t.tabIndex>0&&o(t,"order",'tabindex="'+t.tabIndex+'"'),t.closest('[aria-hidden="true"]'))continue;for(let g of["aria-labelledby","aria-describedby","aria-controls"]){let h=a(t,g).filter(Z=>!l.has(Z));h.length&&o(t,"target",g+" → "+h.join(", "))}let x=t.matches("select,textarea,input:not([type=hidden],[type=submit],[type=reset],[type=button],[type=image])"),I=t.matches("a[href],button,[role=button],[role=link],input[type=button],input[type=image]");if((x||I)&&(t.getAttribute("aria-label")?.trim()||a(t,"aria-labelledby").some(h=>l.get(h)?.innerText?.trim())||t.title.trim()||x&&[...t.labels??[]].some(h=>h.innerText.trim())||I&&(t.innerText.trim()||t.querySelector('img[alt]:not([alt=""])')||t.getAttribute("value")?.trim()||t.getAttribute("alt")?.trim())||o(t,x?"label":"name",u+" · "+(t.getAttribute("placeholder")||t.id||t.getAttribute("type")||"无名称"))),u==="img"&&!t.hasAttribute("alt")&&t.getAttribute("role")!=="presentation"&&o(t,"alt",t.id||"img"),t.matches(":disabled,select,textarea,option")||![...t.childNodes].some(g=>g.nodeType===3&&g.textContent?.trim()))continue;let M=getComputedStyle(t),S=j(M.color),N=K(t);if(!S||!N){s++;continue}d++;let R=parseFloat(M.fontSize),$=R>=24||R>=18.6667&&Number(M.fontWeight)>=700?3:4.5,B=_(S,N);B<$&&o(t,"contrast",B.toFixed(3)+"∶1　建议 ≥ "+$+"∶1")}return c.sort((t,u)=>(t.tabIndex||1/0)-(u.tabIndex||1/0)),{issues:r,order:c,tested:d,skipped:s}}var C=e=>e.localName+(e.id?"#"+e.id:"")+" "+(e.getAttribute("aria-label")||e.getAttribute("placeholder")||e.innerText||"").trim().slice(0,42);var Q='<svg xmlns="http://www.w3.org/2000/svg" width="850" height="420" viewBox="0 0 850 420"><rect width="850" height="420" fill="#f6c759"/><circle cx="662" cy="77" r="228" fill="#f66c46"/><circle cx="202" cy="418" r="269" fill="#7252db"/><g fill="#161629" transform="translate(481 222)">'+Array.from({length:24},(e,n)=>'<ellipse ry="139" rx="15" transform="rotate('+n*15+') translate(0 -92)"/>').join("")+'</g><circle cx="481" cy="222" r="77" fill="#fff7e3"/><circle cx="481" cy="222" r="19" fill="#141423"/><text x="41" y="96" font-family="Arial" font-weight="900" font-size="74" letter-spacing="-5">FORM</text><text x="41" y="133" font-family="monospace" font-size="18" letter-spacing="4">PRINT LAB</text><text x="42" y="377" font-family="Arial" font-size="97" fill="white">06</text></svg>',z=`<div class="brandline"><strong>✳　造物工房</strong><button class="heart" id="like"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-7 9 5 -1 12 6C19 -1 31 9 12 21Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<img id="poster" src="data:image/svg+xml,${encodeURIComponent(Q)}">
+<h2>丝网印刷体验课</h2>
+<p class="hint">周六 14:00 至 16:30　·　河岸工作室　·　余 6 席</p>
+<div class="form"><input type="email" placeholder="接收确认信的邮箱"><button class="book" tabindex="3" aria-describedby="gone">预约席位 ↗</button></div>
+<a href="#policy" id="policy">查看退改说明</a>`,O=`<h2>订阅一份周报</h2>
+<p>每周五更新设计与开发文章。</p>
+<input placeholder="电子邮箱">
+<button tabindex="2">订阅</button>
+<button></button>`;function D(e){if(e.length>6e4)throw Error("最多支持 60000 个字符");let n=document.createElement("template");n.innerHTML=e;let l=0,r=(d,s,o)=>{if(o>40)throw Error("嵌套过深");for(let a of d.childNodes){if(++l>1500)throw Error("最多支持 1500 个节点");if(a.nodeType===3){s.appendChild(document.createTextNode(a.textContent??""));continue}if(!(a instanceof HTMLElement)||a.matches("style,script,link,iframe,object,embed,template"))continue;let t=document.createElement(/^(p|div|span|h[1-6]|ul|ol|li|main|section|img|button|a|label|input|select|option|textarea|b|strong|em)$/.test(a.localName)?a.localName:"div");for(let u of a.attributes)/^(id|for|placeholder|role|tabindex|aria-(label|labelledby|describedby|hidden|controls)|disabled|alt|title)$/.test(u.name)&&t.setAttribute(u.name,u.value);t.localName==="a"&&a.hasAttribute("href")&&t.setAttribute("href","#"),t.localName==="img"&&t.setAttribute("src","data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="60"><rect width="90" height="60" fill="#dad8e2"/></svg>')),t.localName==="input"&&/^(text|email|checkbox|radio|number|search|hidden)$/.test(a.getAttribute("type")??"")&&t.setAttribute("type",a.getAttribute("type")),s.appendChild(t),r(a,t,o+1)}},c=document.createDocumentFragment();return r(n.content,c,0),c}function U(e,n,l="text/plain"){let r=document.createElement("a");r.href=URL.createObjectURL(new Blob([n],{type:l})),r.download=e,r.click(),setTimeout(()=>URL.revokeObjectURL(r.href),2e3)}var F=e=>String(e).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");var X=new Map([...document.querySelectorAll("[id]")].map(e=>[e.id,e])),i=e=>X.get(e),p=i("example"),A=i("dialog"),J=i("source"),m=L(p),b=0,y=0,v=!0,T=!1,f=!1,k=[],W="";J.value=O;function w(){let e=p.parentElement.getBoundingClientRect();i("badges").replaceChildren(),v&&m.order.forEach((c,d)=>{let s=c.getBoundingClientRect(),o=document.createElement("b");o.textContent=String(d+1),o.style.left=s.left-e.left-11+"px",o.style.top=s.top-e.top-11+"px",i("badges").appendChild(o)});let n=m.issues[b]?.node,l=i("outline");if(l.hidden=!n,!n)return;let r=n.getBoundingClientRect();Object.assign(l.style,{left:r.left-e.left-4+"px",top:r.top-e.top-4+"px",width:r.width+8+"px",height:r.height+8+"px"})}function Y({node:e,key:n}){switch(n){case"name":e.setAttribute("aria-label","收藏本场活动");break;case"target":e.removeAttribute("aria-describedby");break;case"label":e.setAttribute("aria-label","接收确认信的邮箱");break;case"order":e.removeAttribute("tabindex");break;case"alt":e.setAttribute("alt","第六期丝网印刷课海报，黑色花瓣围成唱片");break;case"contrast":e.style.color="#565263";break}}function E(e=!1){m=L(p),e&&(y=m.issues.length,b=0,k=[],i("trail").textContent="点「试走 Tab」后按 Tab 键，按 Esc 退出");let{issues:n,order:l,tested:r,skipped:c}=m;b=Math.max(0,Math.min(b,n.length-1)),i("number").textContent=String(n.length),i("mode").textContent=f?"02　/　自定义片段":"01　/　活动报名",i("stats").textContent=l.length+" 个焦点　·　"+r+" 处文字　·　跳过 "+c+" 处复杂背景",i("issues").innerHTML=n.map((s,o)=>`<button data-index="${o}" aria-pressed="${o===b}"><span class="index">${("0"+(o+1)).slice(-2)}</span><span><b>${q[s.key]}</b><small>${F(s.detail)}</small></span><span class="push"></span>↗</button>`).join("")||'<div class="clear">✓　本轮未检出问题</div>',i("issues").querySelectorAll("button").forEach((s,o)=>s.onclick=()=>{b=o,E(),i("issues").querySelectorAll("button")[o].focus({preventScroll:!0}),f&&n[o].node.scrollIntoView({block:"nearest"})});let d=n[b];i("action").innerHTML=`<p>${d?d.fix:"建议再用读屏软件检查控件名称与含义。"}</p>`+(f?'<button id="edit">编辑源片段</button>':`<div><button id="fix" ${d?"":"disabled"}>应用修复</button> <button id="back" ${n.length===y?"disabled":""}>撤回全部</button> <small>${y-n.length} / ${y} 已修复</small></div>`),f?i("action").querySelector("button").onclick=()=>A.showModal():(i("action").querySelector("#fix").onclick=()=>{Y(d),E(),i("action").querySelector("#fix")?.focus({preventScroll:!0})},i("action").querySelector("#back").onclick=H),requestAnimationFrame(w)}function H(){f=!1,p.className="",p.innerHTML=z,E(!0)}p.onclick=e=>{e.target.closest("a")&&e.preventDefault()};p.addEventListener("focusin",e=>{let n=m.order.indexOf(e.target);n>=0&&(k.push(String(n+1)),i("trail").textContent=k.slice(-12).join("  →  "))});var P=()=>[...document.querySelectorAll("button")].filter(e=>!p.contains(e));function V(){T=!1,P().forEach(e=>e.removeAttribute("tabindex")),i("start").textContent="试走 Tab ↗"}document.addEventListener("focusin",e=>{T&&!p.contains(e.target)&&V()});i("start").onclick=()=>{k=[],m.order.length&&(T=!0,P().forEach(e=>e.tabIndex=-1),i("start").textContent="Esc 退出试走"),m.order[0]?.focus(),m.order.length||(i("trail").textContent="没有可用焦点")};document.addEventListener("keydown",e=>{T&&e.key==="Escape"&&(V(),i("start").focus())});i("toggle").onclick=()=>{v=!v,i("toggle").setAttribute("aria-pressed",String(v)),w()};i("reset").onclick=H;i("paste").onclick=()=>A.showModal();i("cancel").onclick=()=>A.close();i("run").onclick=()=>{try{W=J.value;let e=D(W);p.replaceChildren(e),f=!0,p.className="custom",A.close(),i("error").textContent="",E(!0)}catch(e){i("error").textContent=String(e)}};i("export").onclick=()=>U("focusarc.json",JSON.stringify({context:f?"isolated-fragment":"event-demo",initial:y,remaining:m.issues.map(({node:e,...n})=>({...n,element:C(e)})),order:m.order.map(C),tested:m.tested,skipped:m.skipped},null,2),"application/json");new ResizeObserver(w).observe(p);window.addEventListener("resize",w);H();})();
+</script>
+  </body>
+</html>
